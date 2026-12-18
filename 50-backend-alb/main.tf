@@ -10,7 +10,7 @@ resource "aws_lb" "backend_alb" {
 
   tags = merge(
     {
-        Name = "${var.project}-${var.environment}"
+      Name = "${var.project}-${var.environment}"
     },
     local.common_tags
   )
@@ -36,7 +36,7 @@ resource "aws_route53_record" "www" {
   zone_id = var.zone_id
   name    = "*.backend-alb-${var.environment}.${var.domain_name}"
   type    = "A"
-  
+
   # load balancer details
   alias {
     name                   = aws_lb.backend_alb.dns_name

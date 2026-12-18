@@ -1,20 +1,20 @@
 resource "aws_cloudfront_distribution" "roboshop" {
   origin {
     # https://frontend-dev.daws88s.online
-    domain_name              = "frontend-${var.environment}.${var.domain_name}"
-    origin_id                = "frontend-${var.environment}.${var.domain_name}"
+    domain_name = "frontend-${var.environment}.${var.domain_name}"
+    origin_id   = "frontend-${var.environment}.${var.domain_name}"
 
-    custom_origin_config  {
-        http_port              = 80 // Required to be set but not used
-        https_port             = 443
-        origin_protocol_policy = "https-only"
-        origin_ssl_protocols   = ["TLSv1.2", "TLSv1.1"]
+    custom_origin_config {
+      http_port              = 80 // Required to be set but not used
+      https_port             = 443
+      origin_protocol_policy = "https-only"
+      origin_ssl_protocols   = ["TLSv1.2", "TLSv1.1"]
     }
   }
 
-  enabled             = true
-  is_ipv6_enabled     = false
-  
+  enabled         = true
+  is_ipv6_enabled = false
+
   # CDN URL https://roboshop-dev.daws88s.online
   aliases = ["${var.project}-${var.environment}.${var.domain_name}"]
 
@@ -24,7 +24,7 @@ resource "aws_cloudfront_distribution" "roboshop" {
     target_origin_id = "frontend-${var.environment}.${var.domain_name}"
 
     viewer_protocol_policy = "https-only"
-    cache_policy_id = local.cachingDisabled
+    cache_policy_id        = local.cachingDisabled
   }
 
   # Cache behavior with precedence 0
@@ -35,7 +35,7 @@ resource "aws_cloudfront_distribution" "roboshop" {
     target_origin_id = "frontend-${var.environment}.${var.domain_name}"
 
     viewer_protocol_policy = "https-only"
-    cache_policy_id = local.cachingOptimized
+    cache_policy_id        = local.cachingOptimized
   }
 
   # Cache behavior with precedence 1
@@ -46,7 +46,7 @@ resource "aws_cloudfront_distribution" "roboshop" {
     target_origin_id = "frontend-${var.environment}.${var.domain_name}"
 
     viewer_protocol_policy = "https-only"
-    cache_policy_id = local.cachingOptimized
+    cache_policy_id        = local.cachingOptimized
   }
 
   price_class = "PriceClass_All"
@@ -60,7 +60,7 @@ resource "aws_cloudfront_distribution" "roboshop" {
 
   tags = merge(
     {
-        Name = "${var.project}-${var.environment}-frontend"
+      Name = "${var.project}-${var.environment}-frontend"
     },
     local.common_tags
   )
@@ -75,7 +75,7 @@ resource "aws_route53_record" "cdn" {
   zone_id = var.zone_id
   name    = "${var.project}-${var.environment}.${var.domain_name}"
   type    = "A"
-  
+
   # CDN details
   alias {
     name                   = aws_cloudfront_distribution.roboshop.domain_name
